@@ -51,7 +51,7 @@ extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializePISATarget() {
   initializeGlobalISel(PR);
   initializePISALegalizeCallsLegacyPass(PR);
   initializePISAEmitIntrinsicsPass(PR);
-  initializePISAExpandIntrinsicsPass(PR);
+  initializePISAExpandIntrinsicsLegacyPass(PR);
   initializePISALegalizeSubregAccessPass(PR);
   initializePISAPreLegalizerCombinerPass(PR);
   initializePISAPostLegalizerCombinerPass(PR);
