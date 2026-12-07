@@ -68,7 +68,14 @@ public:
 };
 
 FunctionPass *createPISAExpandIntrinsicsPass();
-FunctionPass *createPISAEmitIntrinsicsPass();
+
+class PISAEmitIntrinsicsPass
+    : public RequiredPassInfoMixin<PISAEmitIntrinsicsPass> {
+public:
+  PreservedAnalyses run(Function &F, FunctionAnalysisManager &);
+};
+
+FunctionPass *createPISAEmitIntrinsicsLegacyPass();
 FunctionPass *createPISALegalizeSubregAccess();
 FunctionPass *createPISAOptimizeSubregAccess();
 FunctionPass *createPISAOptimizeRedundantCopies();
@@ -94,7 +101,7 @@ public:
 FunctionPass *createPISALayoutPass();
 
 void initializePISACacheHintSelectorPass(PassRegistry &);
-void initializePISAEmitIntrinsicsPass(PassRegistry &);
+void initializePISAEmitIntrinsicsLegacyPass(PassRegistry &);
 void initializePISAExpandIntrinsicsLegacyPass(PassRegistry &);
 void initializePISAInsertLifetimeStartPass(PassRegistry &);
 void initializePISAKernelByValArgsLoweringLegacyPass(PassRegistry &);
