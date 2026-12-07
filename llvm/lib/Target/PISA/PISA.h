@@ -27,6 +27,12 @@ class RegisterBankInfo;
 class PISASubtarget;
 class PISATargetMachine;
 
+class PISALegalizeCallsPass
+    : public RequiredPassInfoMixin<PISALegalizeCallsPass> {
+public:
+  PreservedAnalyses run(Module &M, ModuleAnalysisManager &);
+};
+
 ModulePass *createPISALegalizeCallsPass();
 ModulePass *createPISAVerifierPass();
 
@@ -65,7 +71,7 @@ void initializePISAEmitIntrinsicsPass(PassRegistry &);
 void initializePISAExpandIntrinsicsPass(PassRegistry &);
 void initializePISAInsertLifetimeStartPass(PassRegistry &);
 void initializePISAKernelByValArgsLoweringLegacyPass(PassRegistry &);
-void initializePISALegalizeCallsPass(PassRegistry &);
+void initializePISALegalizeCallsLegacyPass(PassRegistry &);
 void initializePISALegalizeSubregAccessPass(PassRegistry &);
 void initializePISAMarkConvergentNoMergePass(PassRegistry &);
 void initializePISAOptimizeRedundantCopiesPass(PassRegistry &);
