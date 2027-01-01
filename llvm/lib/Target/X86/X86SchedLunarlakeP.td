@@ -894,7 +894,7 @@ def LNLPWriteResGroupX1 : SchedWriteRes<[LNLPPort00_01_02_03_04_05, LNLPPort00_0
   let Latency = 12;
   let NumMicroOps = 6;
 }
-def : InstRW<[LNLPWriteResGroupX1, ReadAfterLd, ReadAfterLd, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault], (instregex "^(ADC|SBB)(16|32|64)mr$")>;
+def : InstRW<[LNLPWriteResGroupX1, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadAfterLd, ReadAfterLd], (instregex "^(ADC|SBB)(16|32|64)mr$")>;
 def LNLPWriteResGroupX2 : SchedWriteRes<[LNLPPort00_02_04, LNLPPort20_21_22]> {
   let Latency = 6;
   let NumMicroOps = 2;
@@ -902,7 +902,7 @@ def LNLPWriteResGroupX2 : SchedWriteRes<[LNLPPort00_02_04, LNLPPort20_21_22]> {
 def : InstRW<[LNLPWriteResGroupX2], (instregex "^JMP(16|32|64)m((_NT)?)$",
                                               "^RET(16|32)$",
                                               "^RORX(32|64)mi$")>;
-def : InstRW<[LNLPWriteResGroupX2, ReadAfterLd, ReadAfterLd, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault], (instregex "^(ADC|SBB)(8|16|32|64)rm$",
+def : InstRW<[LNLPWriteResGroupX2, ReadAfterLd, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadAfterLd], (instregex "^(ADC|SBB)(8|16|32|64)rm$",
                                                                                                                                          "^AD(C|O)X(32|64)rm$")>;
 def LNLPWriteResGroupX5 : SchedWriteRes<[LNLPPort00_01_02_03_04_05, LNLPPort20_21_22]> {
   let Latency = 6;
@@ -918,7 +918,7 @@ def : InstRW<[LNLPWriteResGroupX5], (instrs CMP64mi32,
 def : InstRW<[LNLPWriteResGroupX5, ReadAfterLd], (instregex "^(ADD|CMP|SUB)(8|16|32|64)rm$",
                                                            "^AND(8|16|32)rm$",
                                                            "^(X?)OR(8|16|32)rm$")>;
-def : InstRW<[LNLPWriteResGroupX5, ReadAfterLd, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault], (instregex "^CMP(8|16|32|64)mr$")>;
+def : InstRW<[LNLPWriteResGroupX5, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadAfterLd], (instregex "^CMP(8|16|32|64)mr$")>;
 def LNLPWriteResGroupX6 : SchedWriteRes<[]> {
   let NumMicroOps = 0;
 }
@@ -936,9 +936,9 @@ def : InstRW<[LNLPWriteResGroupX7], (instregex "^A(D|N)D8mi(8?)$",
                                               "^N(EG|OT)8m$",
                                               "^(X?)OR8mi(8?)$",
                                               "^SUB8mi(8?)$")>;
-def : InstRW<[LNLPWriteResGroupX7, ReadAfterLd, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault], (instregex "^A(D|N)D8mr$",
+def : InstRW<[LNLPWriteResGroupX7, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadAfterLd], (instregex "^A(D|N)D8mr$",
                                                                                                                             "^(X?)OR8mr$")>;
-def : InstRW<[LNLPWriteResGroupX7, ReadAfterLd, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault], (instrs SUB8mr)>;
+def : InstRW<[LNLPWriteResGroupX7, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadAfterLd], (instrs SUB8mr)>;
 def LNLPWriteResGroupX9 : SchedWriteRes<[LNLPPort20_21_22, LNLPPort01_03_05]> {
   let Latency = 10;
   let NumMicroOps = 2;
@@ -979,7 +979,7 @@ def : InstRW<[LNLPWriteResGroupX12], (instregex "^TEST(8|16|32)mi$")>;
 def : InstRW<[LNLPWriteResGroupX12], (instrs TEST64mi32)>;
 def : InstRW<[LNLPWriteResGroupX12, ReadAfterLd], (instregex "^(X?)OR64rm$")>;
 def : InstRW<[LNLPWriteResGroupX12, ReadAfterLd], (instrs AND64rm)>;
-def : InstRW<[LNLPWriteResGroupX12, ReadAfterLd, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault], (instregex "^TEST(8|16|32|64)mr$")>;
+def : InstRW<[LNLPWriteResGroupX12, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadAfterLd], (instregex "^TEST(8|16|32|64)mr$")>;
 def LNLPWriteResGroupX13 : SchedWriteRes<[LNLPPort01_03_05, LNLPPort20_21_22]> {
   let Latency = 7;
   let NumMicroOps = 2;
@@ -1693,7 +1693,7 @@ def LNLPWriteResGroupX216 : SchedWriteRes<[LNLPPort00_02_04, LNLPPort20_21_22]> 
   let Latency = 8;
   let NumMicroOps = 2;
 }
-def : InstRW<[LNLPWriteResGroupX216, ReadAfterLd, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault], (instregex "^S(A|H)RX(32|64)rm$",
+def : InstRW<[LNLPWriteResGroupX216, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadAfterLd], (instregex "^S(A|H)RX(32|64)rm$",
                                                                                                                               "^SHLX(32|64)rm$")>;
 def LNLPWriteResGroupX217 : SchedWriteRes<[LNLPPort00_02_04]> {
   let Latency = 3;
@@ -1786,8 +1786,8 @@ def LNLPWriteResGroupX244 : SchedWriteRes<[LNLPPort01_03_05, LNLPPort20_21_22]> 
   let Latency = 9;
   let NumMicroOps = 4;
 }
-def : InstRW<[LNLPWriteResGroupX244, ReadAfterVecXLd, ReadAfterVecXLd, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault], (instregex "^VBLENDVP(D|S)rmr$")>;
-def : InstRW<[LNLPWriteResGroupX244, ReadAfterVecXLd, ReadAfterVecXLd, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault], (instrs VPBLENDVBrmr)>;
+def : InstRW<[LNLPWriteResGroupX244, ReadAfterVecXLd, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadAfterVecXLd], (instregex "^VBLENDVP(D|S)rmr$")>;
+def : InstRW<[LNLPWriteResGroupX244, ReadAfterVecXLd, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadDefault, ReadAfterVecXLd], (instrs VPBLENDVBrmr)>;
 def LNLPWriteResGroupX245 : SchedWriteRes<[LNLPPort01_03_05]> {
   let ReleaseAtCycles = [3];
   let Latency = 3;
